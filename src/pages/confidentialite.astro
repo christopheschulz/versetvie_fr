@@ -3,11 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const currentDate = new Date().toLocaleDateString('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric'
-});
+const card = 'p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]';
+const h3 = 'font-medium text-[var(--color-text)] mb-2';
+const h4 = 'font-medium text-[var(--color-text)] mb-2 mt-3';
+const list = 'list-disc list-inside space-y-1 ml-2';
+const td = 'border border-[var(--color-border)] p-2';
+const link = 'text-[var(--color-primary)] hover:underline';
 ---
 
 <Layout title="Politique de confidentialité - Verset Vie">
@@ -21,8 +22,8 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
       </h1>
 
       <p class="text-sm text-[var(--color-text-tertiary)] italic mb-8">
-        Dernière mise à jour : 17 octobre 2025<br/>
-        Version : 1.0
+        Dernière mise à jour : 2 décembre 2026<br/>
+        Version : 1.1
       </p>
 
       <div class="space-y-6">
@@ -32,7 +33,7 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
             Bienvenue sur <strong>Verset Vie</strong> ! Nous accordons une grande importance à la protection de vos données personnelles et à la transparence sur l'utilisation que nous en faisons.
           </p>
           <p class="text-[var(--color-text-secondary)] mb-4">
-            Cette politique de confidentialité explique :
+            Cette politique s'applique à l'application mobile Verset Vie (iOS et Android) et au site versetvie.fr. Elle explique :
           </p>
           <ul class="list-disc list-inside space-y-1 text-[var(--color-text-secondary)] ml-4 mb-4">
             <li>Quelles données nous collectons</li>
@@ -41,226 +42,209 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
             <li>Quels sont vos droits</li>
           </ul>
           <p class="text-[var(--color-text-secondary)]">
-            En utilisant Verset Vie, vous acceptez les pratiques décrites dans cette politique.
+            Responsable du traitement : Christophe Schulz (entrepreneur individuel), voir les <a href="/mentions-legales" class={link}>mentions légales</a>.
           </p>
         </section>
 
         <!-- Section 1 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">1. Données Collectées</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">1. Données collectées</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">1.1 Données que vous nous fournissez</h3>
-              <p class="mb-3">Lors de votre utilisation de l'application, nous collectons les informations suivantes <strong>uniquement avec votre consentement</strong> :</p>
+              <h3 class={h3}>1.1 Données que vous nous fournissez</h3>
+              <p class="mb-3">Lors de l'onboarding et de l'utilisation de l'application, vous pouvez nous fournir les informations suivantes :</p>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Données stockées localement sur votre appareil :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Prénom</strong> : Utilisé pour personnaliser vos encouragements quotidiens</li>
-                <li><strong>Genre</strong> (Masculin/Féminin) : Permet d'adapter la version de l'encouragement</li>
-                <li><strong>Email</strong> (100% optionnel) : Uniquement si vous choisissez de nous le donner pendant l'onboarding. Utilisé pour vous envoyer des nouvelles importantes sur l'app. Vous pouvez utiliser l'app complètement sans email.</li>
-                <li><strong>Préférences d'utilisation</strong> : Thème visuel, vitesse d'animation, retour haptique, taille de texte, heure de notification quotidienne</li>
+              <h4 class={h4}>Données stockées uniquement sur votre appareil :</h4>
+              <ul class={list}>
+                <li><strong>Préférences d'utilisation</strong> : thème visuel, vitesse d'animation, retour haptique, taille de texte, heure de notification quotidienne</li>
+                <li><strong>Contenus personnels</strong> : favoris, statistiques, notes du journal spirituel</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Données collectées de manière anonymisée :</h4>
-              <p class="mb-2 text-sm">(envoyées à Supabase avec un identifiant anonyme)</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Tranche d'âge</strong> : Utilisée pour des statistiques anonymisées</li>
-                <li><strong>Confession chrétienne</strong> : Permet de comprendre notre audience (données sensibles Article 9 RGPD - collectées avec votre consentement explicite)</li>
-                <li><strong>Choix d’abonnement</strong> : Avec ou sans soutien actif</li>
-                <li><strong>Préférences de notifications</strong> : Période et horaire choisis</li>
-                <li>Ces données sont liées à un <strong>identifiant anonyme</strong> (analytics_user_id), pas à votre identité réelle</li>
+              <h4 class={h4}>Données envoyées à nos serveurs (Supabase, Union européenne) :</h4>
+              <p class="mb-2 text-sm">Ces données sont associées à un <strong>identifiant pseudonyme</strong> (analytics_user_id) et non à un compte nominatif. Au sens du RGPD, il s'agit tout de même de données personnelles.</p>
+              <ul class={list}>
+                <li><strong>Prénom</strong> : pour personnaliser vos encouragements</li>
+                <li><strong>Genre</strong> (masculin/féminin) : pour adapter la formulation des encouragements</li>
+                <li><strong>Email</strong> (facultatif) : uniquement si vous choisissez de le donner pendant l'onboarding, pour vous envoyer des nouvelles importantes sur l'app. L'app fonctionne entièrement sans email.</li>
+                <li><strong>Tranche d'âge</strong> : pour des statistiques d'audience</li>
+                <li><strong>Confession chrétienne</strong> : pour comprendre notre audience (donnée sensible au sens de l'article 9 du RGPD, collectée avec votre consentement explicite)</li>
+                <li><strong>Statut d'abonnement</strong> : gratuit ou Premium</li>
+                <li><strong>Préférences de notifications</strong> : période et horaire choisis</li>
+                <li><strong>Feedback</strong> : les messages que vous nous envoyez depuis l'app</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Données optionnelles partagées publiquement :</h4>
-              <p class="mb-2 text-sm">(avec votre consentement explicite)</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Intention de prière</strong> : Si vous choisissez de la partager sur le mur de prière communautaire, votre prénom et votre prière seront visibles par les autres utilisateurs</li>
+              <h4 class={h4}>Données partagées publiquement (avec votre consentement explicite) :</h4>
+              <ul class={list}>
+                <li><strong>Intention de prière</strong> : si vous choisissez de la partager sur le mur de prière communautaire, votre prénom et votre prière sont visibles par les autres utilisateurs</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">1.2 Données collectées automatiquement</h3>
-              <p class="mb-3">Pour améliorer l'application et comprendre comment elle est utilisée, nous collectons automatiquement certaines données <strong>anonymes</strong> :</p>
-
-              <h4 class="font-medium text-[var(--color-text)] mb-2">Données d'utilisation (via PostHog — serveurs EU, endpoint eu.i.posthog.com — conformité RGPD, identifiants anonymes uniquement) :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h3 class={h3}>1.2 Données collectées automatiquement</h3>
+              <h4 class={h4}>Données d'utilisation (via PostHog, serveurs UE, endpoint eu.i.posthog.com) :</h4>
+              <ul class={list}>
                 <li>Événements d'interaction (ouverture de l'app, consultation d'un verset, etc.)</li>
                 <li>Statistiques d'utilisation (nombre de versets vus, séries, etc.)</li>
                 <li>Type d'appareil et version du système d'exploitation</li>
                 <li>Version de l'application</li>
               </ul>
+              <p class="mt-2 text-sm">Ces données sont liées à un identifiant pseudonyme, pas à votre nom.</p>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Données d'attribution (via AppsFlyer et Tenjin - uniquement avec consentement ATT) :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h4 class={h4}>Données d'attribution (via Tenjin, uniquement avec votre consentement ATT sur iOS) :</h4>
+              <ul class={list}>
                 <li>Source d'installation de l'application</li>
-                <li>Interactions avec les publicités (si vous avez accepté le tracking ATT sur iOS)</li>
+                <li>Interactions avec les publicités</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">1.3 Données que nous ne collectons PAS</h3>
-              <p class="mb-2">Nous ne collectons <strong>JAMAIS</strong> les données suivantes :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>❌ Adresse email (sauf si vous choisissez de nous la donner pendant l'onboarding)</li>
-                <li>❌ Numéro de téléphone</li>
-                <li>❌ Adresse postale</li>
-                <li>❌ Localisation géographique précise</li>
-                <li>❌ Informations bancaires ou de paiement (gérées directement par Apple/Google)</li>
-                <li>❌ Contacts ou photos de votre appareil</li>
+              <h3 class={h3}>1.3 Données que nous ne collectons pas</h3>
+              <ul class={list}>
+                <li>Numéro de téléphone</li>
+                <li>Adresse postale</li>
+                <li>Localisation géographique précise</li>
+                <li>Informations bancaires ou de paiement (gérées directement par Apple ou Google)</li>
+                <li>Contacts ou photos de votre appareil</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 2 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">2. Utilisation des Données</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">2. Utilisation des données</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">2.1 Finalités</h3>
-              <p class="mb-2">Nous utilisons vos données uniquement pour les finalités suivantes :</p>
-
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Personnalisation de l'expérience :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h3 class={h3}>2.1 Finalités</h3>
+              <h4 class={h4}>Personnalisation de l'expérience :</h4>
+              <ul class={list}>
                 <li>Afficher votre prénom dans les encouragements</li>
                 <li>Adapter le genre de l'encouragement (masculin/féminin)</li>
                 <li>Appliquer vos préférences d'affichage (thème, taille de texte, etc.)</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Amélioration de l'application :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Comprendre comment l'application est utilisée (analytics anonymes)</li>
+              <h4 class={h4}>Amélioration de l'application :</h4>
+              <ul class={list}>
+                <li>Comprendre comment l'application est utilisée (mesure d'audience)</li>
                 <li>Identifier les bugs et problèmes techniques</li>
                 <li>Développer de nouvelles fonctionnalités</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Communication avec vous :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Envoi de notifications quotidiennes (uniquement si vous avez activé cette option)</li>
-                <li>Rappel pour découvrir votre encouragement du jour</li>
+              <h4 class={h4}>Communication avec vous :</h4>
+              <ul class={list}>
+                <li>Notifications quotidiennes (uniquement si vous les avez activées)</li>
+                <li>Emails d'information (uniquement si vous avez donné votre email)</li>
+                <li>Réponse à vos messages (feedback, formulaire de contact)</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Attribution publicitaire (uniquement avec votre consentement) :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h4 class={h4}>Attribution publicitaire (uniquement avec votre consentement) :</h4>
+              <ul class={list}>
                 <li>Mesurer l'efficacité de nos campagnes publicitaires</li>
                 <li>Comprendre comment les utilisateurs découvrent l'application</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">2.2 Base légale (RGPD)</h3>
-              <p class="mb-2">Le traitement de vos données repose sur les bases légales suivantes :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Consentement</strong> : Vous acceptez explicitement nos conditions d'utilisation et cette politique lors de l'onboarding</li>
-                <li><strong>Exécution du contrat</strong> : Nécessaire pour vous fournir les fonctionnalités de l'application</li>
-                <li><strong>Intérêt légitime</strong> : Amélioration de l'application et mesure d'audience anonyme</li>
-                <li><strong>Consentement explicite (Article 9 RGPD)</strong> : Pour les données sensibles concernant vos convictions religieuses (confession chrétienne, prières partagées), nous obtenons votre consentement explicite pendant l'onboarding. Vous pouvez retirer ce consentement à tout moment en supprimant vos données via les paramètres de l'application</li>
+              <h3 class={h3}>2.2 Base légale (RGPD)</h3>
+              <ul class={list}>
+                <li><strong>Exécution du contrat</strong> : fournir les fonctionnalités de l'application et gérer l'abonnement Premium</li>
+                <li><strong>Consentement</strong> : email facultatif, notifications, attribution publicitaire (ATT), partage d'une prière sur le mur communautaire</li>
+                <li><strong>Consentement explicite (article 9 RGPD)</strong> : données révélant vos convictions religieuses (confession, prières partagées). Vous pouvez le retirer à tout moment (voir section 5)</li>
+                <li><strong>Intérêt légitime</strong> : amélioration de l'application et mesure d'audience</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 3 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">3. Stockage et Sécurité des Données</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">3. Stockage et sécurité des données</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">3.1 Où sont stockées vos données ?</h3>
-
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Stockage local (sur votre appareil) :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Votre prénom, genre et préférences sont stockés <strong>localement</strong> sur votre appareil via AsyncStorage</li>
-                <li>Ces données <strong>ne quittent jamais votre appareil</strong></li>
-                <li>Elles sont supprimées si vous désinstallez l'application</li>
+              <h3 class={h3}>3.1 Où sont stockées vos données ?</h3>
+              <h4 class={h4}>Sur votre appareil :</h4>
+              <ul class={list}>
+                <li>Vos préférences, favoris, statistiques et notes sont stockés localement (AsyncStorage)</li>
+                <li>Ils sont supprimés si vous désinstallez l'application</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Stockage serveur (données anonymes uniquement) :</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>PostHog</strong> (serveurs EU, endpoint eu.i.posthog.com — conformité RGPD) : Analytics anonymes (identifiants anonymes uniquement)</li>
-                <li><strong>AppsFlyer</strong> (avec consentement ATT) : Attribution marketing et publicité</li>
-                <li><strong>Tenjin</strong> (avec consentement ATT) : Attribution marketing et publicité</li>
-                <li><strong>RevenueCat</strong> : Gestion des abonnements (aucune donnée personnelle, uniquement les informations d'abonnement)</li>
-                <li><strong>Supabase</strong> (Union Européenne 🇪🇺) : Données communautaires (mur de prière, feedback, données onboarding anonymisées)</li>
+              <h4 class={h4}>Sur des serveurs :</h4>
+              <ul class={list}>
+                <li><strong>Supabase</strong> (Union européenne) : prénom, genre, email facultatif, données d'onboarding, mur de prière, feedback</li>
+                <li><strong>PostHog</strong> (Union européenne) : mesure d'audience</li>
+                <li><strong>Tenjin</strong> (États-Unis, avec consentement ATT) : attribution marketing</li>
+                <li><strong>RevenueCat</strong> (États-Unis) : gestion des abonnements</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">3.2 Sécurité</h3>
-              <p class="mb-2">Nous prenons la sécurité de vos données très au sérieux :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>✅ Communications chiffrées (HTTPS uniquement)</li>
-                <li>✅ Données locales protégées par le système d'exploitation (iOS/Android)</li>
-                <li>✅ Aucune donnée personnelle identifiable envoyée à nos serveurs</li>
-                <li>✅ Serveurs PostHog situés dans l'UE (conformité RGPD, endpoint eu.i.posthog.com)</li>
-                <li>✅ Pas de partage de données avec des tiers non autorisés</li>
+              <h3 class={h3}>3.2 Sécurité</h3>
+              <ul class={list}>
+                <li>Communications chiffrées (HTTPS uniquement)</li>
+                <li>Données locales protégées par le système d'exploitation (iOS/Android)</li>
+                <li>Données serveur associées à un identifiant pseudonyme, sans compte nominatif ni mot de passe</li>
+                <li>Hébergement des données communautaires et analytiques dans l'Union européenne</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 4 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">4. Partage des Données avec des Tiers</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">4. Partage des données avec des tiers</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">4.1 Services tiers utilisés</h3>
-
+              <h3 class={h3}>4.1 Services tiers utilisés</h3>
               <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-sm mt-3">
                   <thead>
                     <tr class="bg-[var(--color-background)]">
-                      <th class="border border-[var(--color-border)] p-2 text-left">Service</th>
-                      <th class="border border-[var(--color-border)] p-2 text-left">Finalité</th>
-                      <th class="border border-[var(--color-border)] p-2 text-left">Données partagées</th>
-                      <th class="border border-[var(--color-border)] p-2 text-left">Localisation</th>
+                      <th class={`${td} text-left`}>Service</th>
+                      <th class={`${td} text-left`}>Finalité</th>
+                      <th class={`${td} text-left`}>Données partagées</th>
+                      <th class={`${td} text-left`}>Localisation</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>PostHog</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Analytics anonymes (eu.i.posthog.com)</td>
-                      <td class="border border-[var(--color-border)] p-2">Événements d'usage, identifiant anonyme uniquement</td>
-                      <td class="border border-[var(--color-border)] p-2">🇪🇺 Union Européenne</td>
+                      <td class={td}><strong>Supabase</strong></td>
+                      <td class={td}>Données communautaires et d'onboarding</td>
+                      <td class={td}>Prénom, genre, tranche d'âge, confession, email (facultatif), prières (facultatives), feedback, statut d'abonnement, liés à un identifiant pseudonyme</td>
+                      <td class={td}>Union européenne</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>AppsFlyer</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Attribution marketing (avec consentement ATT)</td>
-                      <td class="border border-[var(--color-border)] p-2">Device ID (IDFA/GAID), événements d'attribution</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
+                      <td class={td}><strong>PostHog</strong></td>
+                      <td class={td}>Mesure d'audience (eu.i.posthog.com)</td>
+                      <td class={td}>Événements d'usage, type d'appareil, identifiant pseudonyme</td>
+                      <td class={td}>Union européenne</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Tenjin</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Attribution marketing (avec consentement ATT)</td>
-                      <td class="border border-[var(--color-border)] p-2">Device ID (IDFA/GAID), événements d'attribution</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
+                      <td class={td}><strong>Tenjin</strong></td>
+                      <td class={td}>Attribution marketing (avec consentement ATT)</td>
+                      <td class={td}>Identifiant publicitaire (IDFA/GAID), événements d'attribution</td>
+                      <td class={td}>États-Unis</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>RevenueCat</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Gestion des abonnements</td>
-                      <td class="border border-[var(--color-border)] p-2">Informations d'abonnement (pas de données personnelles)</td>
-                      <td class="border border-[var(--color-border)] p-2">États-Unis 🇺🇸</td>
+                      <td class={td}><strong>RevenueCat</strong></td>
+                      <td class={td}>Gestion des abonnements</td>
+                      <td class={td}>Informations d'abonnement, identifiant pseudonyme</td>
+                      <td class={td}>États-Unis</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Supabase</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Données communautaires (mur de prière, feedback, données onboarding anonymisées)</td>
-                      <td class="border border-[var(--color-border)] p-2">Prénom, genre, tranche d'âge, confession, email (optionnel), prières (optionnelles), feedback, choix d’abonnement - liés à un ID anonyme</td>
-                      <td class="border border-[var(--color-border)] p-2">🇪🇺 Union Européenne</td>
+                      <td class={td}><strong>Apple App Store</strong></td>
+                      <td class={td}>Paiements iOS</td>
+                      <td class={td}>Informations de facturation (gérées par Apple)</td>
+                      <td class={td}>International</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Apple App Store</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Paiements iOS</td>
-                      <td class="border border-[var(--color-border)] p-2">Informations de facturation (gérées par Apple)</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
-                    </tr>
-                    <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Google Play</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Paiements Android</td>
-                      <td class="border border-[var(--color-border)] p-2">Informations de facturation (gérées par Google)</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
+                      <td class={td}><strong>Google Play</strong></td>
+                      <td class={td}>Paiements Android</td>
+                      <td class={td}>Informations de facturation (gérées par Google)</td>
+                      <td class={td}>International</td>
                     </tr>
                   </tbody>
                 </table>
@@ -268,193 +252,142 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">4.2 Garanties</h3>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h3 class={h3}>4.2 Garanties</h3>
+              <ul class={list}>
                 <li>Nous ne vendons <strong>jamais</strong> vos données à des tiers</li>
-                <li>Nous ne partageons vos données qu'avec des services <strong>essentiels</strong> au fonctionnement de l'application</li>
-                <li>Ces services sont soumis à des obligations contractuelles de protection des données</li>
+                <li>Nous ne partageons vos données qu'avec les services nécessaires au fonctionnement de l'application</li>
+                <li>Ces services agissent en tant que sous-traitants et sont soumis à des obligations contractuelles de protection des données</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 5 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">5. Vos Droits (RGPD)</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">5. Vos droits (RGPD)</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
-            <p>En vertu du Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :</p>
+            <p>Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité, ainsi que du droit de retirer votre consentement à tout moment. Pour toute demande, écrivez-nous à <a href="mailto:contact@versetvie.fr" class={link}>contact@versetvie.fr</a>. Pour retrouver vos données serveur, nous pourrons vous demander le prénom utilisé dans l'app et la date approximative d'installation.</p>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.1 Droit d'accès</h3>
-              <p class="mb-2">Vous pouvez consulter toutes vos données à tout moment dans l'application :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Profil > Mes Informations : Prénom, genre</li>
-                <li>Profil > Réglages : Préférences d'affichage</li>
-                <li>Profil > Statistiques : Données d'utilisation</li>
+              <h3 class={h3}>5.1 Accès et rectification</h3>
+              <p>Vous pouvez consulter et modifier votre prénom et votre genre dans l'application : <strong>Profil &gt; Mes informations &gt; Modifier</strong>. Vos préférences sont dans <strong>Profil &gt; Réglages</strong>.</p>
+            </div>
+
+            <div>
+              <h3 class={h3}>5.2 Effacement</h3>
+              <p class="mb-2">Données locales : <strong>Profil &gt; Réglages &gt; Confidentialité &gt; Effacer toutes mes données</strong>. Cette action est irréversible (favoris, statistiques, préférences).</p>
+              <p>Données serveur (Supabase, PostHog) : sur simple demande par email, nous les supprimons dans un délai maximum d'un mois.</p>
+            </div>
+
+            <div>
+              <h3 class={h3}>5.3 Opposition au suivi publicitaire</h3>
+              <ul class={list}>
+                <li><strong>iOS</strong> : refusez la demande ATT, ou désactivez-la ensuite dans Réglages &gt; Confidentialité &gt; Suivi</li>
+                <li><strong>Android</strong> : désactivez le suivi dans les paramètres de l'app ou supprimez l'identifiant publicitaire dans les paramètres Google de l'appareil</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.2 Droit de rectification</h3>
-              <p>Vous pouvez modifier vos informations à tout moment : <strong>Profil > Mes Informations > Modifier</strong></p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.3 Droit à l'effacement</h3>
-              <p class="mb-2">Vous pouvez supprimer toutes vos données locales : <strong>Profil > Réglages > Confidentialité > Effacer toutes mes données</strong></p>
-              <p class="mb-2"><strong>Important</strong> : Cette action est irréversible et supprime toutes vos données locales (favoris, statistiques, préférences).</p>
-              <p class="text-sm">Concernant les données analytics anonymes (PostHog), elles ne sont pas liées à votre identité réelle et ne peuvent donc pas être supprimées individuellement conformément au RGPD.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.4 Droit d'opposition</h3>
-              <p class="mb-2">Vous pouvez vous opposer au tracking publicitaire :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>iOS</strong> : Refuser le consentement ATT lors de la demande</li>
-                <li><strong>Android</strong> : Désactiver le tracking dans les paramètres de l'app</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.5 Droit à la portabilité</h3>
-              <p>Les données que vous fournissez (prénom, genre) sont déjà visibles et accessibles dans l'application. Étant donné le caractère minimal de ces données, nous n'offrons pas d'export automatique. Si vous souhaitez récupérer ces données, contactez-nous.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.6 Droit de retirer le consentement</h3>
-              <p>Vous pouvez retirer votre consentement au tracking publicitaire à tout moment dans les réglages de votre appareil (iOS) ou de l'application (Android).</p>
+              <h3 class={h3}>5.4 Portabilité</h3>
+              <p>Sur demande par email, nous vous transmettons les données serveur vous concernant dans un format lisible (JSON ou CSV).</p>
             </div>
           </div>
         </section>
 
         <!-- Section 6 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">6. Cookies et Technologies Similaires</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">6. Cookies et technologies similaires</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">6.1 Application mobile</h3>
-              <p class="mb-2">Verset Vie est une <strong>application mobile native</strong> (iOS/Android) et <strong>n'utilise pas de cookies</strong> (spécifiques au web).</p>
-              <p class="mb-2">Nous utilisons des technologies similaires pour :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h3 class={h3}>6.1 Application mobile</h3>
+              <p class="mb-2">L'application n'utilise pas de cookies. Elle utilise des technologies similaires pour :</p>
+              <ul class={list}>
                 <li>Stocker vos préférences localement (AsyncStorage)</li>
-                <li>Identifier votre appareil de manière anonyme (Device ID)</li>
-                <li>Mesurer l'utilisation de l'application (analytics)</li>
+                <li>Identifier votre installation de manière pseudonyme</li>
+                <li>Mesurer l'utilisation de l'application (PostHog)</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">6.2 Version web</h3>
-              <p><strong>Il n'existe pas de version web de Verset Vie</strong>. L'application est disponible uniquement sur iOS et Android.</p>
+              <h3 class={h3}>6.2 Site web versetvie.fr</h3>
+              <p class="mb-2">Il n'existe pas de version web de l'application. Le site versetvie.fr est un site de présentation :</p>
+              <ul class={list}>
+                <li><strong>Aucun cookie, aucun outil de mesure d'audience ni de publicité</strong></li>
+                <li>Votre choix de thème clair/sombre est enregistré dans le stockage local de votre navigateur, sans être transmis</li>
+                <li>Les polices de caractères sont hébergées sur le site lui-même (aucun appel à Google Fonts)</li>
+                <li>Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis), qui enregistre des journaux techniques (dont l'adresse IP) à des fins de sécurité</li>
+                <li>Le formulaire de contact transmet votre nom, votre email et votre message par l'intermédiaire du service <strong>FormSubmit</strong> (formsubmit.co), uniquement pour vous répondre. Les messages sont conservés le temps nécessaire au traitement de votre demande</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 7 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">7. Protection des Mineurs</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">7. Protection des mineurs</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
             <p>Verset Vie est une application de contenu spirituel accessible à tous les âges. Cependant :</p>
             <ul class="list-disc list-inside space-y-2 ml-2">
-              <li>Nous ne collectons <strong>volontairement</strong> aucune donnée personnelle d'enfants de moins de 13 ans</li>
-              <li>Si vous êtes parent et constatez que votre enfant a fourni des données personnelles, contactez-nous pour les supprimer</li>
-              <li>Conformément au RGPD, les mineurs de moins de 16 ans doivent obtenir le consentement de leurs parents pour utiliser l'application</li>
+              <li>Nous ne collectons pas sciemment de données personnelles d'enfants de moins de 15 ans sans l'accord de leurs parents</li>
+              <li>En France, un mineur de moins de 15 ans doit obtenir l'accord d'un titulaire de l'autorité parentale pour consentir au traitement de ses données</li>
+              <li>Si vous êtes parent et constatez que votre enfant nous a fourni des données, contactez-nous pour les supprimer</li>
             </ul>
           </div>
         </section>
 
         <!-- Section 8 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">8. Durée de Conservation des Données</h2>
-
-          <div class="space-y-4 text-[var(--color-text-secondary)]">
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">8.1 Données locales</h3>
-              <p class="mb-2">Les données stockées sur votre appareil sont conservées :</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Indéfiniment</strong> tant que vous utilisez l'application</li>
-                <li><strong>Supprimées automatiquement</strong> si vous désinstallez l'application</li>
-                <li><strong>Supprimées manuellement</strong> si vous utilisez la fonction "Effacer mes données"</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">8.2 Données analytics</h3>
-              <p>Les données analytics anonymes (PostHog) sont conservées <strong>maximum 2 ans</strong> après leur collecte, puis supprimées automatiquement.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">8.3 Données d'attribution</h3>
-              <p>Les données d'attribution (Tenjin) sont conservées pendant <strong>24 mois maximum</strong> après leur collecte, conformément à leur politique de rétention des données.</p>
-            </div>
-          </div>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">8. Durée de conservation</h2>
+          <ul class={`${list} text-[var(--color-text-secondary)]`}>
+            <li><strong>Données locales</strong> : tant que l'application est installée, ou jusqu'à l'utilisation de « Effacer mes données »</li>
+            <li><strong>Données Supabase</strong> : tant que vous utilisez l'application, et supprimées sur demande</li>
+            <li><strong>Données PostHog</strong> : 2 ans maximum après leur collecte</li>
+            <li><strong>Données Tenjin</strong> : 24 mois maximum après leur collecte</li>
+            <li><strong>Messages du formulaire de contact</strong> : le temps nécessaire au traitement de votre demande</li>
+          </ul>
         </section>
 
         <!-- Section 9 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">9. Transferts Internationaux de Données</h2>
-
-          <div class="space-y-4 text-[var(--color-text-secondary)]">
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">9.1 Serveurs EU</h3>
-              <p>Les données analytics sont stockées sur les serveurs PostHog situés dans l'<strong>Union Européenne</strong> 🇪🇺 (endpoint eu.i.posthog.com), garantissant ainsi la conformité RGPD.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">9.2 Autres services</h3>
-              <ul class="list-disc list-inside space-y-2 ml-2">
-                <li><strong>RevenueCat</strong> (États-Unis 🇺🇸) : Encadré par des clauses contractuelles types (SCC) pour garantir un niveau de protection équivalent au RGPD</li>
-                <li><strong>Tenjin</strong> (États-Unis 🇺🇸) : Transferts encadrés par des clauses contractuelles types et des garanties appropriées conformes au RGPD</li>
-              </ul>
-            </div>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">9. Transferts hors de l'Union européenne</h2>
+          <div class="space-y-3 text-[var(--color-text-secondary)]">
+            <p>Supabase et PostHog hébergent les données dans l'Union européenne. Les services suivants peuvent traiter des données aux États-Unis, dans le cadre de clauses contractuelles types de la Commission européenne ou du Data Privacy Framework UE–États-Unis :</p>
+            <ul class={list}>
+              <li><strong>RevenueCat</strong> : gestion des abonnements</li>
+              <li><strong>Tenjin</strong> : attribution marketing (avec consentement ATT)</li>
+              <li><strong>GitHub</strong> et <strong>FormSubmit</strong> : hébergement du site et formulaire de contact</li>
+            </ul>
           </div>
         </section>
 
         <!-- Section 10 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">10. Modifications de cette Politique</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">10. Modifications de cette politique</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>Nous nous réservons le droit de modifier cette politique de confidentialité à tout moment.</p>
-            <p class="mb-2">En cas de modification substantielle :</p>
-            <ul class="list-disc list-inside space-y-1 ml-2">
-              <li>Vous serez informé via une notification dans l'application</li>
-              <li>La nouvelle version sera accessible dans l'application</li>
-              <li>Vous devrez accepter la nouvelle politique pour continuer à utiliser l'application</li>
-            </ul>
-            <p class="mt-3">La date de dernière mise à jour est indiquée en haut de ce document.</p>
+            <p>Nous pouvons modifier cette politique de confidentialité. En cas de modification substantielle, vous en serez informé dans l'application. La date de dernière mise à jour est indiquée en haut de ce document.</p>
           </div>
         </section>
 
         <!-- Section 11 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">11. Contact et Questions</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">11. Contact</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>Pour toute question concernant cette politique de confidentialité ou pour exercer vos droits RGPD, vous pouvez nous contacter :</p>
-            <p><strong>Email</strong> : <a href="mailto:privacy@versetvie.com" class="text-[var(--color-primary)] hover:underline">privacy@versetvie.com</a></p>
-            <p><strong>Délai de réponse</strong> : Maximum 30 jours (conformément au RGPD)</p>
+            <p>Pour toute question sur cette politique ou pour exercer vos droits :</p>
+            <p><strong>Email</strong> : <a href="mailto:contact@versetvie.fr" class={link}>contact@versetvie.fr</a></p>
+            <p><strong>Délai de réponse</strong> : un mois maximum (article 12 du RGPD)</p>
           </div>
         </section>
 
         <!-- Section 12 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">12. Autorité de Contrôle</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">12. Autorité de contrôle</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>Si vous estimez que vos droits ne sont pas respectés, vous avez le droit de déposer une plainte auprès de l'autorité de contrôle compétente :</p>
-            <p><strong>France</strong> : Commission Nationale de l'Informatique et des Libertés (CNIL)</p>
-            <p>Site web : <a href="https://www.cnil.fr" class="text-[var(--color-primary)] hover:underline" target="_blank" rel="noopener noreferrer">https://www.cnil.fr</a></p>
-            <p>Adresse : 3 Place de Fontenoy, 75007 Paris, France</p>
+            <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une plainte auprès de la Commission nationale de l'informatique et des libertés (CNIL) :</p>
+            <p>Site web : <a href="https://www.cnil.fr" class={link} target="_blank" rel="noopener noreferrer">https://www.cnil.fr</a></p>
+            <p>Adresse : 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07</p>
           </div>
-        </section>
-
-        <!-- Conclusion -->
-        <section class="p-6 rounded-2xl bg-gradient-to-r from-[var(--color-primary)]/10 to-[var(--color-secondary)]/10 border border-[var(--color-border)] text-center">
-          <p class="text-[var(--color-text)] text-lg mb-2">
-            <strong>Merci d'utiliser Verset Vie ! 🙏</strong>
-          </p>
-          <p class="text-[var(--color-text-secondary)]">
-            Nous nous engageons à protéger vos données et à respecter votre vie privée.
-          </p>
         </section>
       </div>
     </div>

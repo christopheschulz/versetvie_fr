@@ -3,11 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const currentDate = new Date().toLocaleDateString('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric'
-});
+// Update this date whenever the content of this page changes.
+const currentDate = '2 décembre 2026';
 ---
 
 <Layout title="Mentions légales - Verset Vie">
@@ -36,7 +33,7 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
             <p><strong>Raison sociale :</strong> Auto-entrepreneur Schulz Christophe Andre Erwin</p>
             <p><strong>Adresse :</strong> 60 rue François 1er, 75008 Paris, France</p>
             <p><strong>SIRET :</strong> 989 052 840 000 18</p>
-            <p><strong>Email :</strong> <a href="mailto:contact@codebykriss.fr" class="text-[var(--color-primary)] hover:underline">contact@codebykriss.fr</a></p>
+            <p><strong>Email :</strong> <a href="mailto:contact@versetvie.fr" class="text-[var(--color-primary)] hover:underline">contact@versetvie.fr</a></p>
           </div>
         </section>
 
@@ -96,7 +93,7 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
         <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
           <h2 class="text-xl font-semibold mb-4">7. Cookies</h2>
           <p class="text-[var(--color-text-secondary)]">
-            Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement (préférence de thème clair/sombre). Aucun cookie publicitaire ou de traçage n'est utilisé.
+            Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. Seul votre choix de thème clair/sombre est enregistré dans le stockage local de votre navigateur. Les polices sont hébergées sur le site (aucun appel à Google Fonts). Le formulaire de contact passe par le service FormSubmit : voir la <a href="/confidentialite" class="text-[var(--color-primary)] hover:underline">politique de confidentialité</a>.
           </p>
         </section>
 
@@ -104,7 +101,7 @@ const currentDate = new Date().toLocaleDateString('fr-FR', {
         <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
           <h2 class="text-xl font-semibold mb-4">8. Contact</h2>
           <p class="text-[var(--color-text-secondary)]">
-            Pour toute question concernant ces mentions légales, vous pouvez nous contacter par email à <a href="mailto:contact@codebykriss.fr" class="text-[var(--color-primary)] hover:underline">contact@codebykriss.fr</a>.
+            Pour toute question concernant ces mentions légales, vous pouvez nous contacter par email à <a href="mailto:contact@versetvie.fr" class="text-[var(--color-primary)] hover:underline">contact@versetvie.fr</a>.
           </p>
         </section>
       </div>

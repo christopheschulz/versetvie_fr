@@ -155,7 +155,7 @@ export const ui = {
     'contact.email': 'Email',
     'contact.message': 'Message',
     'contact.send': 'Envoyer',
-    'contact.privacy': 'Ton adresse ne sera utilisée que pour répondre à ton message. Aucune donnée n\'est stockée sur ce site.',
+    'contact.privacy': 'Ton message est transmis par email via le service FormSubmit et ton adresse n\'est utilisée que pour te répondre. Détails dans la politique de confidentialité.',
   },
   en: {
     // Meta
@@ -305,7 +305,7 @@ export const ui = {
     'contact.email': 'Email',
     'contact.message': 'Message',
     'contact.send': 'Send',
-    'contact.privacy': 'Your email will only be used to respond to your message. No data is stored on this site.',
+    'contact.privacy': 'Your message is forwarded by email through the FormSubmit service, and your address is only used to reply to you. See the privacy policy for details.',
   },
   de: {
     // Meta
@@ -455,7 +455,7 @@ export const ui = {
     'contact.email': 'E-Mail',
     'contact.message': 'Nachricht',
     'contact.send': 'Senden',
-    'contact.privacy': 'Deine E-Mail wird nur verwendet, um auf deine Nachricht zu antworten. Keine Daten werden auf dieser Seite gespeichert.',
+    'contact.privacy': 'Deine Nachricht wird über den Dienst FormSubmit per E-Mail weitergeleitet, und deine Adresse wird nur verwendet, um dir zu antworten. Details in der Datenschutzerklärung.',
   },
 } as const;
 

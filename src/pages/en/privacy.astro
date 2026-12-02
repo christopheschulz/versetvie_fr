@@ -2,6 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+
+const card = 'p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]';
+const h3 = 'font-medium text-[var(--color-text)] mb-2';
+const h4 = 'font-medium text-[var(--color-text)] mb-2 mt-3';
+const list = 'list-disc list-inside space-y-1 ml-2';
+const td = 'border border-[var(--color-border)] p-2';
+const link = 'text-[var(--color-primary)] hover:underline';
 ---
 
 <Layout title="Privacy Policy - Verset Vie">
@@ -15,18 +22,18 @@ import Footer from '../../components/Footer.astro';
       </h1>
 
       <p class="text-sm text-[var(--color-text-tertiary)] italic mb-8">
-        Last updated: October 17, 2025<br/>
-        Version: 1.0
+        Last updated: December 2, 2026<br/>
+        Version: 1.1
       </p>
 
       <div class="space-y-6">
         <section>
           <h2 class="text-2xl font-semibold mb-4">Introduction</h2>
           <p class="text-[var(--color-text-secondary)] mb-4">
-            Welcome to <strong>Verset Vie</strong>! We place great importance on protecting your personal data and being transparent about how we use it.
+            Welcome to <strong>Verset Vie</strong>! We care deeply about protecting your personal data and being transparent about how we use it.
           </p>
           <p class="text-[var(--color-text-secondary)] mb-4">
-            This privacy policy explains:
+            This policy applies to the Verset Vie mobile app (iOS and Android) and to the versetvie.fr website. It explains:
           </p>
           <ul class="list-disc list-inside space-y-1 text-[var(--color-text-secondary)] ml-4 mb-4">
             <li>What data we collect</li>
@@ -35,219 +42,209 @@ import Footer from '../../components/Footer.astro';
             <li>What your rights are</li>
           </ul>
           <p class="text-[var(--color-text-secondary)]">
-            By using Verset Vie, you accept the practices described in this policy.
+            Data controller: Christophe Schulz (sole trader), see the <a href="/en/legal-notice" class={link}>legal notice</a>.
           </p>
         </section>
 
         <!-- Section 1 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">1. Data Collected</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">1. Data collected</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">1.1 Data you provide to us</h3>
-              <p class="mb-3">When using the application, we collect the following information <strong>only with your consent</strong>:</p>
+              <h3 class={h3}>1.1 Data you provide</h3>
+              <p class="mb-3">During onboarding and while using the app, you may provide the following information:</p>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Data stored locally on your device:</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>First name</strong>: Used to personalize your daily encouragements</li>
-                <li><strong>Gender</strong> (Male/Female): Allows adaptation of encouragement wording</li>
-                <li><strong>Email</strong> (100% optional): Only if you choose to provide it during onboarding. Used to send you important news about the app. You can use the app completely without email.</li>
-                <li><strong>Usage preferences</strong>: Visual theme, animation speed, haptic feedback, text size, daily notification time</li>
+              <h4 class={h4}>Data stored only on your device:</h4>
+              <ul class={list}>
+                <li><strong>Usage preferences</strong>: visual theme, animation speed, haptic feedback, text size, daily notification time</li>
+                <li><strong>Personal content</strong>: favorites, statistics, spiritual journal notes</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Anonymized collected data:</h4>
-              <p class="mb-2 text-sm">(sent to Supabase with an anonymous identifier)</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Age range</strong>: Used for anonymized statistics</li>
-                <li><strong>Christian denomination</strong>: Helps understand our audience (sensitive data Article 9 GDPR - collected with your explicit consent)</li>
-                <li><strong>Subscription choice</strong>: With or without active support</li>
-                <li><strong>Notification preferences</strong>: Chosen period and time</li>
-                <li>This data is linked to an <strong>anonymous identifier</strong> (analytics_user_id), not your real identity</li>
+              <h4 class={h4}>Data sent to our servers (Supabase, European Union):</h4>
+              <p class="mb-2 text-sm">This data is linked to a <strong>pseudonymous identifier</strong> (analytics_user_id), not to a named account. Under the GDPR, it is still personal data.</p>
+              <ul class={list}>
+                <li><strong>First name</strong>: to personalize your encouragements</li>
+                <li><strong>Gender</strong> (male/female): to adapt the wording of encouragements</li>
+                <li><strong>Email</strong> (optional): only if you choose to provide it during onboarding, to send you important news about the app. The app works fully without an email.</li>
+                <li><strong>Age range</strong>: for audience statistics</li>
+                <li><strong>Christian denomination</strong>: to understand our audience (sensitive data under Article 9 GDPR, collected with your explicit consent)</li>
+                <li><strong>Subscription status</strong>: free or Premium</li>
+                <li><strong>Notification preferences</strong>: chosen period and time</li>
+                <li><strong>Feedback</strong>: messages you send us from the app</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Optional publicly shared data:</h4>
-              <p class="mb-2 text-sm">(with your explicit consent)</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Prayer intention</strong>: If you choose to share it on the community prayer wall, your first name and prayer will be visible to other users</li>
+              <h4 class={h4}>Data shared publicly (with your explicit consent):</h4>
+              <ul class={list}>
+                <li><strong>Prayer request</strong>: if you choose to share it on the community prayer wall, your first name and your prayer are visible to other users</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">1.2 Automatically collected data</h3>
-              <p class="mb-3">To improve the application and understand how it's used, we automatically collect certain <strong>anonymous</strong> data:</p>
-
-              <h4 class="font-medium text-[var(--color-text)] mb-2">Usage data (via Mixpanel - EU servers):</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Interaction events (app opening, verse viewing, etc.)</li>
-                <li>Usage statistics (number of verses viewed, streaks, etc.)</li>
+              <h3 class={h3}>1.2 Data collected automatically</h3>
+              <h4 class={h4}>Usage data (via PostHog, EU servers, endpoint eu.i.posthog.com):</h4>
+              <ul class={list}>
+                <li>Interaction events (opening the app, viewing a verse, etc.)</li>
+                <li>Usage statistics (verses viewed, streaks, etc.)</li>
                 <li>Device type and operating system version</li>
-                <li>Application version</li>
+                <li>App version</li>
               </ul>
+              <p class="mt-2 text-sm">This data is linked to a pseudonymous identifier, not to your name.</p>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Attribution data (via Tenjin - only with ATT consent):</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Application installation source</li>
-                <li>Ad interactions (if you accepted ATT tracking on iOS)</li>
+              <h4 class={h4}>Attribution data (via Tenjin, only with your ATT consent on iOS):</h4>
+              <ul class={list}>
+                <li>App install source</li>
+                <li>Interactions with ads</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">1.3 Data we do NOT collect</h3>
-              <p class="mb-2">We <strong>NEVER</strong> collect the following data:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>❌ Email address (unless you choose to provide it during onboarding)</li>
-                <li>❌ Phone number</li>
-                <li>❌ Postal address</li>
-                <li>❌ Precise geographic location</li>
-                <li>❌ Banking or payment information (handled directly by Apple/Google)</li>
-                <li>❌ Contacts or photos from your device</li>
+              <h3 class={h3}>1.3 Data we do not collect</h3>
+              <ul class={list}>
+                <li>Phone number</li>
+                <li>Postal address</li>
+                <li>Precise location</li>
+                <li>Banking or payment information (handled directly by Apple or Google)</li>
+                <li>Contacts or photos from your device</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 2 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">2. Data Usage</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">2. How we use data</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">2.1 Purposes</h3>
-              <p class="mb-2">We use your data only for the following purposes:</p>
-
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Experience personalization:</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Display your first name in encouragements</li>
-                <li>Adapt encouragement wording (masculine/feminine)</li>
-                <li>Apply your display preferences (theme, text size, etc.)</li>
+              <h3 class={h3}>2.1 Purposes</h3>
+              <h4 class={h4}>Personalizing your experience:</h4>
+              <ul class={list}>
+                <li>Showing your first name in encouragements</li>
+                <li>Adapting the encouragement to your gender</li>
+                <li>Applying your display preferences (theme, text size, etc.)</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Application improvement:</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Understand how the application is used (anonymous analytics)</li>
-                <li>Identify bugs and technical issues</li>
-                <li>Develop new features</li>
+              <h4 class={h4}>Improving the app:</h4>
+              <ul class={list}>
+                <li>Understanding how the app is used (audience measurement)</li>
+                <li>Identifying bugs and technical issues</li>
+                <li>Developing new features</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Communication with you:</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Sending daily notifications (only if you've enabled this option)</li>
-                <li>Reminder to discover your encouragement of the day</li>
+              <h4 class={h4}>Communicating with you:</h4>
+              <ul class={list}>
+                <li>Daily notifications (only if you enabled them)</li>
+                <li>Information emails (only if you provided your email)</li>
+                <li>Replying to your messages (feedback, contact form)</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Advertising attribution (only with your consent):</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Measure the effectiveness of our advertising campaigns</li>
-                <li>Understand how users discover the application</li>
+              <h4 class={h4}>Ad attribution (only with your consent):</h4>
+              <ul class={list}>
+                <li>Measuring the effectiveness of our ad campaigns</li>
+                <li>Understanding how users discover the app</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">2.2 Legal basis (GDPR)</h3>
-              <p class="mb-2">The processing of your data is based on the following legal grounds:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Consent</strong>: You explicitly accept our terms of use and this policy during onboarding</li>
-                <li><strong>Contract execution</strong>: Necessary to provide you with the application's features</li>
-                <li><strong>Legitimate interest</strong>: Application improvement and anonymous audience measurement</li>
-                <li><strong>Explicit consent (Article 9 GDPR)</strong>: For sensitive data concerning your religious beliefs (Christian denomination, shared prayers), we obtain your explicit consent during onboarding. You can withdraw this consent at any time by deleting your data via the application settings</li>
+              <h3 class={h3}>2.2 Legal basis (GDPR)</h3>
+              <ul class={list}>
+                <li><strong>Performance of a contract</strong>: providing the app's features and managing the Premium subscription</li>
+                <li><strong>Consent</strong>: optional email, notifications, ad attribution (ATT), sharing a prayer on the community wall</li>
+                <li><strong>Explicit consent (Article 9 GDPR)</strong>: data revealing your religious beliefs (denomination, shared prayers). You can withdraw it at any time (see section 5)</li>
+                <li><strong>Legitimate interest</strong>: improving the app and audience measurement</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 3 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">3. Data Storage and Security</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">3. Data storage and security</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">3.1 Where is your data stored?</h3>
-
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Local storage (on your device):</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Your first name, gender, and preferences are stored <strong>locally</strong> on your device via AsyncStorage</li>
-                <li>This data <strong>never leaves your device</strong></li>
-                <li>It is deleted if you uninstall the application</li>
+              <h3 class={h3}>3.1 Where is your data stored?</h3>
+              <h4 class={h4}>On your device:</h4>
+              <ul class={list}>
+                <li>Your preferences, favorites, statistics and notes are stored locally (AsyncStorage)</li>
+                <li>They are deleted if you uninstall the app</li>
               </ul>
 
-              <h4 class="font-medium text-[var(--color-text)] mb-2 mt-3">Server storage (anonymous data only):</h4>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Mixpanel</strong> (servers in the European Union 🇪🇺): Anonymous analytics</li>
-                <li><strong>Tenjin</strong> (with ATT consent): Marketing attribution and advertising</li>
-                <li><strong>RevenueCat</strong>: Subscription management (no personal data, only subscription information)</li>
-                <li><strong>Supabase</strong> (European Union 🇪🇺): Community data (prayer wall, feedback, anonymized onboarding data)</li>
+              <h4 class={h4}>On servers:</h4>
+              <ul class={list}>
+                <li><strong>Supabase</strong> (European Union): first name, gender, optional email, onboarding data, prayer wall, feedback</li>
+                <li><strong>PostHog</strong> (European Union): audience measurement</li>
+                <li><strong>Tenjin</strong> (United States, with ATT consent): marketing attribution</li>
+                <li><strong>RevenueCat</strong> (United States): subscription management</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">3.2 Security</h3>
-              <p class="mb-2">We take the security of your data very seriously:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>✅ Encrypted communications (HTTPS only)</li>
-                <li>✅ Local data protected by the operating system (iOS/Android)</li>
-                <li>✅ No personally identifiable data sent to our servers</li>
-                <li>✅ Mixpanel servers located in the EU (GDPR compliant)</li>
-                <li>✅ No data sharing with unauthorized third parties</li>
+              <h3 class={h3}>3.2 Security</h3>
+              <ul class={list}>
+                <li>Encrypted communications (HTTPS only)</li>
+                <li>Local data protected by the operating system (iOS/Android)</li>
+                <li>Server data linked to a pseudonymous identifier, with no named account or password</li>
+                <li>Community and analytics data hosted in the European Union</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 4 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">4. Data Sharing with Third Parties</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">4. Sharing data with third parties</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">4.1 Third-party services used</h3>
-
+              <h3 class={h3}>4.1 Third-party services</h3>
               <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-sm mt-3">
                   <thead>
                     <tr class="bg-[var(--color-background)]">
-                      <th class="border border-[var(--color-border)] p-2 text-left">Service</th>
-                      <th class="border border-[var(--color-border)] p-2 text-left">Purpose</th>
-                      <th class="border border-[var(--color-border)] p-2 text-left">Data shared</th>
-                      <th class="border border-[var(--color-border)] p-2 text-left">Location</th>
+                      <th class={`${td} text-left`}>Service</th>
+                      <th class={`${td} text-left`}>Purpose</th>
+                      <th class={`${td} text-left`}>Data shared</th>
+                      <th class={`${td} text-left`}>Location</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Mixpanel</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Anonymous analytics</td>
-                      <td class="border border-[var(--color-border)] p-2">Usage events, anonymous user ID</td>
-                      <td class="border border-[var(--color-border)] p-2">🇪🇺 European Union</td>
+                      <td class={td}><strong>Supabase</strong></td>
+                      <td class={td}>Community and onboarding data</td>
+                      <td class={td}>First name, gender, age range, denomination, email (optional), prayers (optional), feedback, subscription status, linked to a pseudonymous identifier</td>
+                      <td class={td}>European Union</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Tenjin</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Marketing attribution (with ATT consent)</td>
-                      <td class="border border-[var(--color-border)] p-2">Device ID (IDFA/GAID), attribution events</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
+                      <td class={td}><strong>PostHog</strong></td>
+                      <td class={td}>Audience measurement (eu.i.posthog.com)</td>
+                      <td class={td}>Usage events, device type, pseudonymous identifier</td>
+                      <td class={td}>European Union</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>RevenueCat</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Subscription management</td>
-                      <td class="border border-[var(--color-border)] p-2">Subscription information (no personal data)</td>
-                      <td class="border border-[var(--color-border)] p-2">United States 🇺🇸</td>
+                      <td class={td}><strong>Tenjin</strong></td>
+                      <td class={td}>Marketing attribution (with ATT consent)</td>
+                      <td class={td}>Advertising ID (IDFA/GAID), attribution events</td>
+                      <td class={td}>United States</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Supabase</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Community data (prayer wall, feedback, anonymized onboarding data)</td>
-                      <td class="border border-[var(--color-border)] p-2">First name, gender, age range, denomination, email (optional), prayers (optional), feedback, subscription choice - linked to anonymous ID</td>
-                      <td class="border border-[var(--color-border)] p-2">🇪🇺 European Union</td>
+                      <td class={td}><strong>RevenueCat</strong></td>
+                      <td class={td}>Subscription management</td>
+                      <td class={td}>Subscription information, pseudonymous identifier</td>
+                      <td class={td}>United States</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Apple App Store</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">iOS payments</td>
-                      <td class="border border-[var(--color-border)] p-2">Billing information (managed by Apple)</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
+                      <td class={td}><strong>Apple App Store</strong></td>
+                      <td class={td}>iOS payments</td>
+                      <td class={td}>Billing information (handled by Apple)</td>
+                      <td class={td}>International</td>
                     </tr>
                     <tr>
-                      <td class="border border-[var(--color-border)] p-2"><strong>Google Play</strong></td>
-                      <td class="border border-[var(--color-border)] p-2">Android payments</td>
-                      <td class="border border-[var(--color-border)] p-2">Billing information (managed by Google)</td>
-                      <td class="border border-[var(--color-border)] p-2">International</td>
+                      <td class={td}><strong>Google Play</strong></td>
+                      <td class={td}>Android payments</td>
+                      <td class={td}>Billing information (handled by Google)</td>
+                      <td class={td}>International</td>
                     </tr>
                   </tbody>
                 </table>
@@ -255,193 +252,142 @@ import Footer from '../../components/Footer.astro';
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">4.2 Guarantees</h3>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h3 class={h3}>4.2 Guarantees</h3>
+              <ul class={list}>
                 <li>We <strong>never</strong> sell your data to third parties</li>
-                <li>We only share your data with <strong>essential</strong> services for the application's operation</li>
-                <li>These services are subject to contractual data protection obligations</li>
+                <li>We only share your data with services needed to run the app</li>
+                <li>These services act as processors and are bound by contractual data protection obligations</li>
               </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 5 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">5. Your Rights (GDPR)</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">5. Your rights (GDPR)</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
-            <p>Under the General Data Protection Regulation (GDPR), you have the following rights:</p>
+            <p>You have the right to access, rectify, erase, restrict, object to and port your data, and to withdraw your consent at any time. To make a request, email us at <a href="mailto:contact@versetvie.fr" class={link}>contact@versetvie.fr</a>. To find your server data, we may ask for the first name used in the app and the approximate install date.</p>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.1 Right of access</h3>
-              <p class="mb-2">You can view all your data at any time in the application:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li>Profile > My Information: First name, gender</li>
-                <li>Profile > Settings: Display preferences</li>
-                <li>Profile > Statistics: Usage data</li>
+              <h3 class={h3}>5.1 Access and rectification</h3>
+              <p>You can view and edit your first name and gender in the app: <strong>Profile &gt; My information &gt; Edit</strong>. Your preferences are under <strong>Profile &gt; Settings</strong>.</p>
+            </div>
+
+            <div>
+              <h3 class={h3}>5.2 Erasure</h3>
+              <p class="mb-2">Local data: <strong>Profile &gt; Settings &gt; Privacy &gt; Delete all my data</strong>. This action cannot be undone (favorites, statistics, preferences).</p>
+              <p>Server data (Supabase, PostHog): on request by email, we delete it within one month at most.</p>
+            </div>
+
+            <div>
+              <h3 class={h3}>5.3 Objecting to ad tracking</h3>
+              <ul class={list}>
+                <li><strong>iOS</strong>: decline the ATT prompt, or turn it off later in Settings &gt; Privacy &gt; Tracking</li>
+                <li><strong>Android</strong>: turn off tracking in the app settings or delete your advertising ID in your device's Google settings</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.2 Right to rectification</h3>
-              <p>You can modify your information at any time: <strong>Profile > My Information > Edit</strong></p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.3 Right to erasure</h3>
-              <p class="mb-2">You can delete all your local data: <strong>Profile > Settings > Privacy > Delete all my data</strong></p>
-              <p class="mb-2"><strong>Important</strong>: This action is irreversible and deletes all your local data (favorites, statistics, preferences).</p>
-              <p class="text-sm">Regarding anonymous analytics data (Mixpanel), it is not linked to your real identity and therefore cannot be individually deleted in accordance with GDPR.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.4 Right to object</h3>
-              <p class="mb-2">You can object to advertising tracking:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>iOS</strong>: Refuse ATT consent when requested</li>
-                <li><strong>Android</strong>: Disable tracking in app settings</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.5 Right to data portability</h3>
-              <p>The data you provide (first name, gender) is already visible and accessible in the application. Given the minimal nature of this data, we do not offer automatic export. If you wish to retrieve this data, contact us.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">5.6 Right to withdraw consent</h3>
-              <p>You can withdraw your consent to advertising tracking at any time in your device settings (iOS) or application settings (Android).</p>
+              <h3 class={h3}>5.4 Portability</h3>
+              <p>On request by email, we send you the server data about you in a readable format (JSON or CSV).</p>
             </div>
           </div>
         </section>
 
         <!-- Section 6 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">6. Cookies and Similar Technologies</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">6. Cookies and similar technologies</h2>
 
           <div class="space-y-4 text-[var(--color-text-secondary)]">
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">6.1 Mobile application</h3>
-              <p class="mb-2">Verset Vie is a <strong>native mobile application</strong> (iOS/Android) and <strong>does not use cookies</strong> (specific to the web).</p>
-              <p class="mb-2">We use similar technologies to:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
+              <h3 class={h3}>6.1 Mobile app</h3>
+              <p class="mb-2">The app does not use cookies. It uses similar technologies to:</p>
+              <ul class={list}>
                 <li>Store your preferences locally (AsyncStorage)</li>
-                <li>Anonymously identify your device (Device ID)</li>
-                <li>Measure application usage (analytics)</li>
+                <li>Identify your installation pseudonymously</li>
+                <li>Measure app usage (PostHog)</li>
               </ul>
             </div>
 
             <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">6.2 Web version</h3>
-              <p><strong>There is no web version of Verset Vie</strong>. The application is available only on iOS and Android.</p>
+              <h3 class={h3}>6.2 versetvie.fr website</h3>
+              <p class="mb-2">There is no web version of the app. The versetvie.fr website is a presentation site:</p>
+              <ul class={list}>
+                <li><strong>No cookies, no analytics and no advertising tools</strong></li>
+                <li>Your light/dark theme choice is saved in your browser's local storage and never transmitted</li>
+                <li>Fonts are hosted on the site itself (no calls to Google Fonts)</li>
+                <li>The site is hosted by GitHub Pages (GitHub, Inc., United States), which keeps technical logs (including IP addresses) for security purposes</li>
+                <li>The contact form sends your name, email and message through the <strong>FormSubmit</strong> service (formsubmit.co), solely so we can reply. Messages are kept only as long as needed to handle your request</li>
+              </ul>
             </div>
           </div>
         </section>
 
         <!-- Section 7 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">7. Protection of Minors</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">7. Protection of minors</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>Verset Vie is a spiritual content application accessible to all ages. However:</p>
+            <p>Verset Vie is a spiritual content app suitable for all ages. However:</p>
             <ul class="list-disc list-inside space-y-2 ml-2">
-              <li>We do not <strong>knowingly</strong> collect any personal data from children under 13 years old</li>
-              <li>If you are a parent and notice that your child has provided personal data, contact us to have it deleted</li>
-              <li>In accordance with GDPR, minors under 16 years old must obtain parental consent to use the application</li>
+              <li>We do not knowingly collect personal data from children under 15 without parental consent</li>
+              <li>Under French law, minors under 15 need the agreement of a parent to consent to the processing of their data</li>
+              <li>If you are a parent and find that your child has provided us with data, contact us to have it deleted</li>
             </ul>
           </div>
         </section>
 
         <!-- Section 8 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">8. Data Retention Period</h2>
-
-          <div class="space-y-4 text-[var(--color-text-secondary)]">
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">8.1 Local data</h3>
-              <p class="mb-2">Data stored on your device is retained:</p>
-              <ul class="list-disc list-inside space-y-1 ml-2">
-                <li><strong>Indefinitely</strong> as long as you use the application</li>
-                <li><strong>Automatically deleted</strong> if you uninstall the application</li>
-                <li><strong>Manually deleted</strong> if you use the "Delete my data" function</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">8.2 Analytics data</h3>
-              <p>Anonymous analytics data (Mixpanel) is retained for <strong>maximum 2 years</strong> after collection, then automatically deleted.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">8.3 Attribution data</h3>
-              <p>Attribution data (Tenjin) is retained for <strong>maximum 24 months</strong> after collection, in accordance with their data retention policy.</p>
-            </div>
-          </div>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">8. Retention periods</h2>
+          <ul class={`${list} text-[var(--color-text-secondary)]`}>
+            <li><strong>Local data</strong>: as long as the app is installed, or until you use "Delete my data"</li>
+            <li><strong>Supabase data</strong>: as long as you use the app, and deleted on request</li>
+            <li><strong>PostHog data</strong>: up to 2 years after collection</li>
+            <li><strong>Tenjin data</strong>: up to 24 months after collection</li>
+            <li><strong>Contact form messages</strong>: as long as needed to handle your request</li>
+          </ul>
         </section>
 
         <!-- Section 9 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">9. International Data Transfers</h2>
-
-          <div class="space-y-4 text-[var(--color-text-secondary)]">
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">9.1 EU servers</h3>
-              <p>Analytics data is stored on Mixpanel servers located in the <strong>European Union</strong> 🇪🇺, thus ensuring GDPR compliance.</p>
-            </div>
-
-            <div>
-              <h3 class="font-medium text-[var(--color-text)] mb-2">9.2 Other services</h3>
-              <ul class="list-disc list-inside space-y-2 ml-2">
-                <li><strong>RevenueCat</strong> (United States 🇺🇸): Framed by Standard Contractual Clauses (SCC) to ensure a level of protection equivalent to GDPR</li>
-                <li><strong>Tenjin</strong> (United States 🇺🇸): Transfers framed by Standard Contractual Clauses and appropriate guarantees compliant with GDPR</li>
-              </ul>
-            </div>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">9. Transfers outside the European Union</h2>
+          <div class="space-y-3 text-[var(--color-text-secondary)]">
+            <p>Supabase and PostHog host data in the European Union. The following services may process data in the United States, under the European Commission's Standard Contractual Clauses or the EU–US Data Privacy Framework:</p>
+            <ul class={list}>
+              <li><strong>RevenueCat</strong>: subscription management</li>
+              <li><strong>Tenjin</strong>: marketing attribution (with ATT consent)</li>
+              <li><strong>GitHub</strong> and <strong>FormSubmit</strong>: website hosting and contact form</li>
+            </ul>
           </div>
         </section>
 
         <!-- Section 10 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">10. Changes to this Policy</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">10. Changes to this policy</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>We reserve the right to modify this privacy policy at any time.</p>
-            <p class="mb-2">In case of substantial changes:</p>
-            <ul class="list-disc list-inside space-y-1 ml-2">
-              <li>You will be notified via a notification in the application</li>
-              <li>The new version will be accessible in the application</li>
-              <li>You will need to accept the new policy to continue using the application</li>
-            </ul>
-            <p class="mt-3">The last update date is indicated at the top of this document.</p>
+            <p>We may update this privacy policy. If we make substantial changes, you will be notified in the app. The date of the last update is shown at the top of this document.</p>
           </div>
         </section>
 
         <!-- Section 11 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">11. Contact and Questions</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">11. Contact</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>For any questions regarding this privacy policy or to exercise your GDPR rights, you can contact us:</p>
-            <p><strong>Email</strong>: <a href="mailto:privacy@versetvie.com" class="text-[var(--color-primary)] hover:underline">privacy@versetvie.com</a></p>
-            <p><strong>Response time</strong>: Maximum 30 days (in accordance with GDPR)</p>
+            <p>For any question about this policy or to exercise your rights:</p>
+            <p><strong>Email</strong>: <a href="mailto:contact@versetvie.fr" class={link}>contact@versetvie.fr</a></p>
+            <p><strong>Response time</strong>: one month at most (Article 12 GDPR)</p>
           </div>
         </section>
 
         <!-- Section 12 -->
-        <section class="p-6 rounded-2xl bg-[var(--color-card)] border border-[var(--color-border)]">
-          <h2 class="text-xl font-semibold mb-4">12. Supervisory Authority</h2>
+        <section class={card}>
+          <h2 class="text-xl font-semibold mb-4">12. Supervisory authority</h2>
           <div class="space-y-3 text-[var(--color-text-secondary)]">
-            <p>If you believe your rights are not being respected, you have the right to file a complaint with the competent supervisory authority:</p>
-            <p><strong>France</strong>: Commission Nationale de l'Informatique et des Libertés (CNIL)</p>
-            <p>Website: <a href="https://www.cnil.fr" class="text-[var(--color-primary)] hover:underline" target="_blank" rel="noopener noreferrer">https://www.cnil.fr</a></p>
-            <p>Address: 3 Place de Fontenoy, 75007 Paris, France</p>
+            <p>If you believe your rights are not being respected, you can lodge a complaint with the French data protection authority (CNIL) or with the authority of your country of residence:</p>
+            <p>Website: <a href="https://www.cnil.fr" class={link} target="_blank" rel="noopener noreferrer">https://www.cnil.fr</a></p>
+            <p>Address: 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, France</p>
           </div>
-        </section>
-
-        <!-- Conclusion -->
-        <section class="p-6 rounded-2xl bg-gradient-to-r from-[var(--color-primary)]/10 to-[var(--color-secondary)]/10 border border-[var(--color-border)] text-center">
-          <p class="text-[var(--color-text)] text-lg mb-2">
-            <strong>Thank you for using Verset Vie! 🙏</strong>
-          </p>
-          <p class="text-[var(--color-text-secondary)]">
-            We are committed to protecting your data and respecting your privacy.
-          </p>
         </section>
       </div>
     </div>

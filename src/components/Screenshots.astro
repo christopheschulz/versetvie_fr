@@ -61,10 +61,13 @@ const screenshots = [
             <div class="phone-frame">
               <div class="phone-screen">
                 <img
-                  src={`/screenshots/${lang}/${screenshot.id}.png`}
+                  src={`/screenshots/${lang}/${screenshot.id}.webp`}
                   alt={screenshot.alt}
                   loading={i < 3 ? 'eager' : 'lazy'}
                   draggable="false"
+                  width="720"
+                  height="1564"
+                  decoding="async"
                 />
               </div>
             </div>
