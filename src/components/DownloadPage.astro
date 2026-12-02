@@ -105,9 +105,10 @@ const home = prefix ? `${prefix}/` : '/';
     z-index: 2;
   }
 
+  /* Block-level (flex, not inline-flex) so the back link and brand pill stack */
   .back-link {
     width: fit-content;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 2.5rem;
@@ -133,7 +134,8 @@ const home = prefix ? `${prefix}/` : '/';
   }
 
   .brand-mark {
-    display: inline-flex;
+    width: fit-content;
+    display: flex;
     align-items: center;
     gap: 0.85rem;
     margin-bottom: 2rem;
@@ -292,13 +294,6 @@ const home = prefix ? `${prefix}/` : '/';
     .eyebrow {
       margin-left: auto;
       margin-right: auto;
-    }
-
-    /* Block-level so the back link and brand pill stack instead of colliding */
-    .back-link,
-    .brand-mark {
-      display: flex;
-      width: fit-content;
     }
 
     h1 {
