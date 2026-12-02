@@ -61,6 +61,8 @@ body {
 main {
   position: relative;
   isolation: isolate;
+  /* Keep the rotated decorative line below from widening the page on mobile */
+  overflow-x: clip;
 }
 
 main::before {

@@ -166,17 +166,14 @@ const screenshots = (['01', '02', '03', '04', '05', '06'] as const).map((id) => 
   /* ── Phone frame ── */
   .phone-frame {
     position: relative;
-    background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
-    border-radius: 1.75rem;
-    padding: 7px;
+    border-radius: 1.5rem;
     box-shadow:
-      0 25px 60px -12px rgba(0, 0, 0, 0.3),
-      0 0 0 1px rgba(255, 255, 255, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      0 25px 60px -12px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.12);
   }
 
   .phone-screen {
-    border-radius: calc(1.75rem - 7px);
+    border-radius: 1.5rem;
     overflow: hidden;
     background: #f7f8fc;
     aspect-ratio: 1320 / 2868;
@@ -231,13 +228,9 @@ const screenshots = (['01', '02', '03', '04', '05', '06'] as const).map((id) => 
       flex-basis: 260px;
     }
 
-    .phone-frame {
-      border-radius: 2.5rem;
-      padding: 8px;
-    }
-
+    .phone-frame,
     .phone-screen {
-      border-radius: calc(2.5rem - 8px);
+      border-radius: 1.75rem;
     }
   }
 

@@ -50,20 +50,23 @@ const badges = storeBadges[lang];
         <h3 class="font-semibold text-sm uppercase tracking-wider mb-4 text-[var(--color-text-tertiary)]">
           {t('footer.navigation')}
         </h3>
-        <nav class="flex flex-col gap-3 items-center md:items-start">
-          <a href={home} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+        <nav class="flex flex-col gap-1 items-center md:items-start md:gap-3">
+          <a href={home} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('nav.home')}
           </a>
-          <a href={`${prefix}/#screenshots`} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={`${prefix}/#screenshots`} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('nav.screenshots')}
           </a>
-          <a href={`${prefix}/#features`} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={`${prefix}/#features`} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('nav.features')}
           </a>
-          <a href={`${prefix}/#testimonials`} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={`${prefix}/#testimonials`} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('nav.testimonials')}
           </a>
-          <a href={`${prefix}/#faq`} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={`${prefix}/#pricing`} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
+            {t('nav.support')}
+          </a>
+          <a href={`${prefix}/#faq`} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             FAQ
           </a>
         </nav>
@@ -74,17 +77,17 @@ const badges = storeBadges[lang];
         <h3 class="font-semibold text-sm uppercase tracking-wider mb-4 text-[var(--color-text-tertiary)]">
           {t('footer.legal')}
         </h3>
-        <nav class="flex flex-col gap-3 items-center md:items-start">
-          <a href={paths.privacy} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+        <nav class="flex flex-col gap-1 items-center md:items-start md:gap-3">
+          <a href={paths.privacy} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('footer.privacy')}
           </a>
-          <a href={paths.terms} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={paths.terms} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('footer.terms')}
           </a>
-          <a href={paths.legalNotice} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={paths.legalNotice} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('footer.legalNotice')}
           </a>
-          <a href={paths.contact} class="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+          <a href={paths.contact} class="py-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors md:py-0">
             {t('footer.contact')}
           </a>
         </nav>

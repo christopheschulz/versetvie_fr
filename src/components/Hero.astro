@@ -14,7 +14,7 @@ const downloadPath = getDownloadPath(lang);
   <div class="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-8">
     <div class="relative z-10 mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
       <div class="mb-7 inline-flex items-center gap-3 text-sm font-semibold text-[var(--color-text-secondary)]">
-        <span class="relative flex h-9 w-9 items-center justify-center">
+        <span class="relative hidden h-9 w-9 shrink-0 items-center justify-center sm:flex">
           <span class="absolute inset-0 rounded-full bg-[var(--color-primary)]/15"></span>
           <img src="/icon.png" alt="" width="28" height="28" fetchpriority="high" class="relative h-7 w-7 rounded-[9px]" />
         </span>
@@ -50,18 +50,18 @@ const downloadPath = getDownloadPath(lang);
         </a>
       </div>
 
-      <dl class="mx-auto mt-10 grid max-w-xl grid-cols-3 border-y border-[var(--color-border)] py-4 text-left lg:mx-0">
-        <div class="border-r border-[var(--color-border)] pr-3">
-          <dt class="text-[11px] font-bold uppercase tracking-[.13em] text-[var(--color-text-tertiary)]">{t('hero.stats.downloads')}</dt>
-          <dd class="mt-1 font-serif text-3xl font-semibold text-[var(--color-text)]">7k+</dd>
+      <dl class="mx-auto mt-10 grid max-w-xl grid-cols-[1.3fr_1fr_1fr] border-y sm:grid-cols-3 border-[var(--color-border)] py-4 text-left lg:mx-0">
+        <div class="flex flex-col border-r border-[var(--color-border)] pr-3">
+          <dt class="hyphens-auto text-[10px] font-bold uppercase leading-snug tracking-[.06em] text-[var(--color-text-tertiary)] sm:text-[11px] sm:tracking-[.13em]">{t('hero.stats.downloads')}</dt>
+          <dd class="mt-auto pt-1 font-serif text-3xl font-semibold text-[var(--color-text)]">7k+</dd>
         </div>
-        <div class="border-r border-[var(--color-border)] px-3 sm:px-6">
-          <dt class="text-[11px] font-bold uppercase tracking-[.13em] text-[var(--color-text-tertiary)]">{t('hero.stats.trial')}</dt>
-          <dd class="mt-1 font-serif text-3xl font-semibold text-[var(--color-text)]">7</dd>
+        <div class="flex flex-col border-r border-[var(--color-border)] px-3 sm:px-6">
+          <dt class="hyphens-auto text-[10px] font-bold uppercase leading-snug tracking-[.06em] text-[var(--color-text-tertiary)] sm:text-[11px] sm:tracking-[.13em]">{t('hero.stats.trial')}</dt>
+          <dd class="mt-auto pt-1 font-serif text-3xl font-semibold text-[var(--color-text)]">7</dd>
         </div>
-        <div class="pl-3 sm:pl-6">
-          <dt class="text-[11px] font-bold uppercase tracking-[.13em] text-[var(--color-text-tertiary)]">{t('hero.stats.verses')}</dt>
-          <dd class="mt-1 font-serif text-3xl font-semibold text-[var(--color-text)]">426</dd>
+        <div class="flex flex-col pl-3 sm:pl-6">
+          <dt class="hyphens-auto text-[10px] font-bold uppercase leading-snug tracking-[.06em] text-[var(--color-text-tertiary)] sm:text-[11px] sm:tracking-[.13em]">{t('hero.stats.verses')}</dt>
+          <dd class="mt-auto pt-1 font-serif text-3xl font-semibold text-[var(--color-text)]">426</dd>
         </div>
       </dl>
     </div>
@@ -167,11 +167,12 @@ const downloadPath = getDownloadPath(lang);
     z-index: 2;
     width: min(64vw, 292px);
     overflow: hidden;
-    border: 8px solid #111522;
-    border-radius: 2.7rem;
-    background: #111522;
-    box-shadow: 0 35px 80px rgba(20, 26, 55, .32), inset 0 0 0 1px rgba(255,255,255,.1);
-    transform: rotate(3deg);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 2rem;
+    background: #f6f7fb;
+    box-shadow: 0 35px 80px rgba(20, 26, 55, .22);
+    /* Leave room on the left for the floating note */
+    transform: translateX(14%);
   }
 
   .app-preview img { display: block; width: 100%; height: auto; }
@@ -179,9 +180,9 @@ const downloadPath = getDownloadPath(lang);
   .verse-note {
     position: absolute;
     z-index: 3;
-    right: 0;
-    bottom: 10%;
-    width: min(260px, 52vw);
+    left: -1rem;
+    bottom: 8%;
+    width: min(210px, 52vw);
     border: 1px solid rgba(255,255,255,.75);
     border-radius: 1.5rem 1.5rem .4rem 1.5rem;
     background: color-mix(in srgb, var(--color-surface) 88%, transparent);
@@ -194,7 +195,7 @@ const downloadPath = getDownloadPath(lang);
     position: absolute;
     z-index: 3;
     top: 13%;
-    left: 0;
+    right: -1rem;
     display: flex;
     align-items: center;
     gap: .7rem;
@@ -216,9 +217,10 @@ const downloadPath = getDownloadPath(lang);
   }
 
   @media (max-width: 639px) {
-    .hero-visual { min-height: 510px; }
-    .app-preview { border-width: 6px; border-radius: 2.15rem; }
-    .verse-note { right: 2%; bottom: 4%; }
-    .morning-chip { left: 1%; top: 9%; }
+    .hero-visual { min-height: auto; flex-direction: column; gap: 1.5rem; padding-block: 2.5rem 0; }
+    .app-preview { border-radius: 1.6rem; transform: none; }
+    /* On phones the note sits under the preview instead of covering it */
+    .verse-note { position: relative; left: auto; bottom: auto; width: min(320px, 100%); }
+    .morning-chip { right: 0; top: 1rem; }
   }
 </style>
