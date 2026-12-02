@@ -26,5 +26,9 @@ pnpm-debug.log*
 # Claude Code
 .claude/
 
-# Source screenshots (copies in public/screenshots/)
+# Private working docs (app sources, raw screenshots, notes).
+# A few files under docs/ were committed before this rule and are still tracked.
 docs/
+
+# Expo local state
+.expo/

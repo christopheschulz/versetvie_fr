@@ -57,7 +57,8 @@ export function getDownloadPath(lang: Lang): string {
 
 export const storeUrls = {
   appStore: 'https://apps.apple.com/app/versetvie/id6746123018',
-  googlePlay: 'https://play.google.com/store/apps/details?id=com.anonymous.versetvie&pcampaignid=web_share',
+  // The referrer lets the Play install referrer (read by Tenjin) attribute installs to the website
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.anonymous.versetvie&referrer=utm_source%3Dversetvie.fr%26utm_medium%3Dwebsite',
 };
 
 export const storeBadges = {
