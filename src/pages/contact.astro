@@ -2,10 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Contact from '../components/Contact.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import Footer from '../components/Footer.astro';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<Layout>
+<Layout title={t('contact.meta.title')} description={t('contact.meta.description')}>
   <Header />
   <main class="pt-16">
     <Contact />

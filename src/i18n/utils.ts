@@ -26,10 +26,33 @@ export function getLocalizedPath(path: string, lang: Lang): string {
   return `/${lang}${path}`;
 }
 
+export const siteUrl = 'https://versetvie.fr';
+
+/**
+ * Every page that exists in all three languages, with its path per locale.
+ * Single source of truth for the language switcher, hreflang links and nav links.
+ */
+export const routes = {
+  home: { fr: '/', en: '/en/', de: '/de/' },
+  privacy: { fr: '/confidentialite/', en: '/en/privacy/', de: '/de/datenschutz/' },
+  terms: { fr: '/conditions/', en: '/en/terms/', de: '/de/nutzungsbedingungen/' },
+  legalNotice: { fr: '/mentions-legales/', en: '/en/legal-notice/', de: '/de/impressum/' },
+  contact: { fr: '/contact/', en: '/en/contact/', de: '/de/kontakt/' },
+  download: { fr: '/telecharger/', en: '/en/download/', de: '/de/herunterladen/' },
+} satisfies Record<string, Record<Lang, string>>;
+
+export type RouteKey = keyof typeof routes;
+
+/** Find which route a pathname belongs to (trailing slash optional). */
+export function getRouteKey(pathname: string): RouteKey | undefined {
+  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return (Object.keys(routes) as RouteKey[]).find((key) =>
+    Object.values(routes[key]).includes(normalized)
+  );
+}
+
 export function getDownloadPath(lang: Lang): string {
-  if (lang === 'en') return '/en/download';
-  if (lang === 'de') return '/de/herunterladen';
-  return '/telecharger';
+  return routes.download[lang];
 }
 
 export const storeUrls = {

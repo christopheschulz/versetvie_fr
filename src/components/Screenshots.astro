@@ -4,14 +4,10 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const screenshots = [
-  { id: '01', alt: 'Introduction' },
-  { id: '02', alt: 'Verset du jour' },
-  { id: '03', alt: 'Encouragement' },
-  { id: '04', alt: 'Catégories' },
-  { id: '05', alt: 'Badges' },
-  { id: '06', alt: 'Thèmes' },
-];
+const screenshots = (['01', '02', '03', '04', '05', '06'] as const).map((id) => ({
+  id,
+  alt: t(`screenshots.alt.${id}`),
+}));
 ---
 
 <section id="screenshots" class="showcase overflow-hidden px-4 py-24 sm:py-32">
@@ -35,7 +31,7 @@ const screenshots = [
       <button
         id="carousel-prev"
         class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-[var(--color-card)] border border-[var(--color-border)] shadow-lg hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer"
-        aria-label="Previous"
+        aria-label={t('a11y.previous')}
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 19l-7-7 7-7"/>
@@ -44,7 +40,7 @@ const screenshots = [
       <button
         id="carousel-next"
         class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-[var(--color-card)] border border-[var(--color-border)] shadow-lg hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer"
-        aria-label="Next"
+        aria-label={t('a11y.next')}
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 5l7 7-7 7"/>
@@ -55,7 +51,7 @@ const screenshots = [
       <div id="carousel-status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 
       <!-- Scrollable track -->
-      <div id="carousel-track" class="carousel-track" role="region" aria-label="App screenshots" tabindex="0">
+      <div id="carousel-track" class="carousel-track" role="region" aria-label={t('a11y.screenshots')} tabindex="0">
         {screenshots.map((screenshot, i) => (
           <div class={`carousel-slide ${i === 0 ? 'active' : ''}`} data-index={i}>
             <div class="phone-frame">
@@ -77,14 +73,27 @@ const screenshots = [
     </div>
 
     <!-- Dot indicators -->
-    <div id="carousel-dots" class="flex justify-center items-center gap-2 mt-8">
-      {screenshots.map((_, i) => (
-        <button
-          class={`carousel-dot ${i === 0 ? 'active' : ''}`}
-          data-index={i}
-          aria-label={`Slide ${i + 1}`}
-        ></button>
-      ))}
+    <div class="mt-8 flex items-center justify-center gap-4">
+      <button
+        id="carousel-toggle"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+        aria-label={t('a11y.pause')}
+        data-label-pause={t('a11y.pause')}
+        data-label-play={t('a11y.play')}
+      >
+        <svg class="icon-pause h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        <svg class="icon-play hidden h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div id="carousel-dots" class="flex justify-center items-center gap-2">
+        {screenshots.map((_, i) => (
+          <button
+            class={`carousel-dot ${i === 0 ? 'active' : ''}`}
+            data-index={i}
+            aria-label={`${t('a11y.goToSlide')} ${i + 1}`}
+          ></button>
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -190,10 +199,18 @@ const screenshots = [
     background: var(--color-border);
     border: none;
     padding: 0;
+    position: relative;
     cursor: pointer;
     transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                 border-radius 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                 background 0.4s ease;
+  }
+
+  /* Invisible 24px hit area around the 8px dot */
+  .carousel-dot::before {
+    position: absolute;
+    inset: -8px;
+    content: '';
   }
 
   .carousel-dot.active {
@@ -327,9 +344,27 @@ const screenshots = [
     let autoplayTimer: ReturnType<typeof setInterval> | null = null;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Visitor-controlled pause (WCAG 2.2.2): once paused, autoplay never restarts on its own
+    let userPaused = prefersReducedMotion;
+    const toggleBtn = document.getElementById('carousel-toggle');
+
+    function syncToggle() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-label', (userPaused ? toggleBtn.dataset.labelPlay : toggleBtn.dataset.labelPause) ?? '');
+      toggleBtn.querySelector('.icon-pause')?.classList.toggle('hidden', userPaused);
+      toggleBtn.querySelector('.icon-play')?.classList.toggle('hidden', !userPaused);
+    }
+    syncToggle();
+
+    toggleBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncToggle();
+      if (userPaused) stopAutoplay(); else startAutoplay();
+    });
+
     function startAutoplay() {
       stopAutoplay();
-      if (prefersReducedMotion) return;
+      if (userPaused) return;
       autoplayTimer = setInterval(() => {
         const next = activeIndex < slides.length - 1 ? activeIndex + 1 : 0;
         goTo(next);
@@ -345,6 +380,8 @@ const screenshots = [
 
     // Pause on hover / touch, resume on leave
     track.addEventListener('mouseenter', stopAutoplay);
+    track.addEventListener('focusin', stopAutoplay);
+    track.addEventListener('focusout', startAutoplay);
     track.addEventListener('mouseleave', startAutoplay);
     track.addEventListener('touchstart', stopAutoplay, { passive: true });
     track.addEventListener('touchend', () => {
@@ -396,5 +433,4 @@ const screenshots = [
   }
 
   document.addEventListener('DOMContentLoaded', initCarousel);
-  document.addEventListener('astro:page-load', initCarousel);
 </script>

@@ -4,8 +4,8 @@ import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
 import '../styles/global.css';
-import { getLangFromUrl, useTranslations, storeBadges } from '../i18n/utils';
-import type { Lang } from '../i18n/ui';
+import { getLangFromUrl, getRouteKey, routes, siteUrl, storeBadges, storeUrls, useTranslations } from '../i18n/utils';
+import { defaultLang, languages, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -20,6 +20,33 @@ const {
   title = t('meta.title'),
   description = t('meta.description')
 } = Astro.props;
+
+const ogLocales: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US', de: 'de_DE' };
+const routeKey = getRouteKey(Astro.url.pathname);
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(routeKey ? routes[routeKey][lang] : pathname, siteUrl).href;
+const alternates = routeKey
+  ? (Object.keys(languages) as Lang[]).map((code) => ({ code, href: new URL(routes[routeKey][code], siteUrl).href }))
+  : [];
+const ogImage = new URL(`/og/${lang}.png`, siteUrl).href;
+
+// Structured data for the app, only on the home pages
+const appJsonLd = routeKey === 'home'
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name: 'Verset Vie',
+      description: t('meta.description'),
+      url: canonical,
+      image: new URL('/icon.png', siteUrl).href,
+      inLanguage: lang,
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'LifestyleApplication',
+      installUrl: [storeUrls.appStore, storeUrls.googlePlay],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      author: { '@type': 'Person', name: 'Christophe Schulz' },
+    })
+  : null;
 ---
 
 <!DOCTYPE html>
@@ -27,8 +54,19 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Christophe Schulz" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Apply the theme before first paint to avoid a light flash in dark mode -->
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -38,66 +76,57 @@ const {
     <link rel="preload" href={badges.appStore} as="image" type="image/svg+xml" />
     <link rel="preload" href={badges.googlePlay} as="image" type="image/png" />
 
+    <!-- Alternate languages -->
+    {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+    {routeKey && <link rel="alternate" hreflang="x-default" href={new URL(routes[routeKey][defaultLang], siteUrl).href} />}
 
     <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Verset Vie" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : lang === 'de' ? 'de_DE' : 'en_US'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('meta.title')} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {(Object.keys(ogLocales) as Lang[]).filter((code) => code !== lang).map((code) => (
+      <meta property="og:locale:alternate" content={ogLocales[code]} />
+    ))}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <!-- Alternate languages -->
-    <link rel="alternate" hreflang="fr" href="https://versetvie.fr/" />
-    <link rel="alternate" hreflang="en" href="https://versetvie.fr/en/" />
-    <link rel="alternate" hreflang="de" href="https://versetvie.fr/de/" />
-    <link rel="alternate" hreflang="x-default" href="https://versetvie.fr/" />
-
-    <title>{title}</title>
+    {appJsonLd && <script type="application/ld+json" set:html={appJsonLd} />}
   </head>
   <body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
     <slot />
 
     <script>
-      // Theme management
-      const getThemePreference = () => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      };
-
-      const setTheme = (theme: string) => {
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        localStorage.setItem('theme', theme);
-      };
-
-      // Set initial theme
-      setTheme(getThemePreference() || 'light');
-
-      // Initialize theme toggle
       function initThemeToggle() {
         const themeToggle = document.getElementById('theme-toggle');
-        if (themeToggle) {
-          themeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-          });
-        }
+        if (!themeToggle) return;
+
+        const sync = () => {
+          const dark = document.documentElement.classList.contains('dark');
+          themeToggle.setAttribute('aria-pressed', String(dark));
+        };
+        sync();
+
+        themeToggle.addEventListener('click', () => {
+          const dark = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', dark);
+          // Only remember the theme once the visitor has chosen one explicitly
+          localStorage.setItem('theme', dark ? 'dark' : 'light');
+          sync();
+        });
       }
 
-      // Run on initial load
       initThemeToggle();
-
-      // Also run on Astro page transitions
-      document.addEventListener('astro:page-load', initThemeToggle);
     </script>
   </body>
 </html>
